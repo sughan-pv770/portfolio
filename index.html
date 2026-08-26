@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sughan PV — AI Engineering Student | Portfolio</title>
+    <meta name="description"
+        content="Portfolio of Sughan PV — Artificial Intelligence Engineering student passionate about building smart, scalable, and user-centric solutions.">
+    <meta name="keywords" content="Sughan PV, AI Engineer, Portfolio, Machine Learning, Full Stack Developer">
+    <meta name="author" content="Sughan PV">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-inner">
+            <div class="loader-line"></div>
+            <span class="loader-text">SUGHAN PV</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <span class="dot"></span>
+            <span class="logo-text">Sughan PV</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link active" data-section="home">HOME</a></li>
+            <li><a href="#about" class="nav-link" data-section="about">ABOUT</a></li>
+            <li><a href="#experience" class="nav-link" data-section="experience">EXPERIENCE</a></li>
+            <li><a href="#projects" class="nav-link" data-section="projects">PROJECTS</a></li>
+            <li><a href="#skills" class="nav-link" data-section="skills">SKILLS</a></li>
+            <li><a href="#contact" class="nav-link" data-section="contact">CONTACT</a></li>
+        </ul>
+        <div class="nav-right">
+            <span class="nav-status"><span class="status-dot"></span>India</span>
+            <span class="nav-time" id="navTime"></span>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-links">
+            <li><a href="#home" class="mobile-link" data-section="home">HOME</a></li>
+            <li><a href="#about" class="mobile-link" data-section="about">ABOUT</a></li>
+            <li><a href="#experience" class="mobile-link" data-section="experience">EXPERIENCE</a></li>
+            <li><a href="#projects" class="mobile-link" data-section="projects">PROJECTS</a></li>
+            <li><a href="#skills" class="mobile-link" data-section="skills">SKILLS</a></li>
+            <li><a href="#contact" class="mobile-link" data-section="contact">CONTACT</a></li>
+        </ul>
+    </div>
+
+    <!-- Section Navigation Dots -->
+    <div class="section-nav" id="sectionNav">
+        <a href="#home" class="section-dot active" data-label="INTRO"><span>01</span></a>
+        <a href="#about" class="section-dot" data-label="STORY"><span>02</span></a>
+        <a href="#experience" class="section-dot" data-label="JOURNEY"><span>03</span></a>
+        <a href="#projects" class="section-dot" data-label="IMPACT"><span>04</span></a>
+        <a href="#skills" class="section-dot" data-label="SKILLS"><span>05</span></a>
+        <a href="#contact" class="section-dot" data-label="CONNECT"><span>06</span></a>
+    </div>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" id="home">
+        <div class="hero-bg-image"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-left">
+                <p class="hero-tagline anim-slide-up">
+                    <span class="line-accent"></span>
+                    PORTFOLIO &bull; 2026 &bull; INDIA
+                </p>
+                <h1 class="hero-title anim-slide-up">
+                    Professional.<br>
+                    <em>Purposeful.</em>
+                </h1>
+                <p class="hero-desc anim-slide-up">
+                    <strong>Artificial Intelligence Engineering Student</strong> — passionate about building smart,
+                    scalable, and user-centric solutions. Focused on full-stack development and innovative technologies
+                    to create impactful digital experiences.
+                </p>
+                <div class="hero-stats anim-slide-up">
+                    <div class="stat"><span class="stat-num">3+</span><span class="stat-label">PROJECTS</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat"><span class="stat-num">2+</span><span class="stat-label">YEARS LEARNING</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat"><span class="stat-num">5+</span><span class="stat-label">TECHNOLOGIES</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">DEDICATION</span></div>
+                </div>
+                <div class="hero-actions anim-slide-up"
+                    style="margin-top: 40px; display: flex; align-items: center; gap: 32px;">
+                    <a href="sughan resume.pdf" download="Sughan_PV_Resume.pdf" class="contact-btn primary"
+                        style="margin-bottom: 0;">
+                        <span>&#128196;</span> DOWNLOAD CV
+                    </a>
+                    <div class="hero-scroll"
+                        style="display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: 0.72rem; letter-spacing: 0.15em;">
+                        <span class="scroll-line"
+                            style="width: 3px; height: 40px; background: var(--gold); border-radius: 2px;"></span>
+                        <span class="scroll-text">SCROLL</span>
+                        <span class="scroll-arrow" style="animation: bounceArrow 1.5s ease infinite;">&#8595;</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Particles -->
+        <canvas id="particleCanvas" class="particle-canvas"></canvas>
+    </section>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-media reveal-left">
+                    <div class="about-img-wrapper">
+                        <div class="about-img-labels">
+                            <span class="label-left">MY JOURNEY</span>
+                            <span class="label-right"><span class="dot-sm"></span> AI ENGINEERING &bull; INDIA</span>
+                        </div>
+                        <video id="inlineVideo" src="assets/video/intro.mp4" class="about-video" controls
+                            playsinline></video>
+                        <img src="assets/images/headshot.jpeg" alt="Sughan PV" class="about-img" loading="lazy">
+                        <div class="video-play-btn" id="videoPlayBtn">
+                            <div class="play-circle">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                                    <polygon points="5,3 19,12 5,21"></polygon>
+                                </svg>
+                            </div>
+                            <span>TAP TO PLAY &bull; SOUND ON</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text reveal-right">
+                    <p class="section-label"><span class="line-accent"></span> ABOUT ME</p>
+                    <h2 class="section-heading">Ideas built into<br><em>intelligence,</em><br>not just code.</h2>
+                    <div class="section-divider"></div>
+                    <p>I'm an <strong>Artificial Intelligence Engineering</strong> student fascinated by the
+                        intersection of AI, software, and real-world problem solving — building smart, scalable, and
+                        user-focused digital solutions.</p>
+                    <p>My journey has been shaped by curiosity and hands-on experimentation. From developing projects to
+                        exploring emerging technologies, I enjoy turning concepts into working solutions and
+                        continuously improving the way I build.</p>
+                    <p>I'm particularly interested in <strong>Artificial Intelligence, Machine Learning,</strong>
+                        software development, and intelligent applications — using technology not simply because it is
+                        new, but because it can solve meaningful problems and create better experiences.</p>
+                </div>
+            </div>
+            <!-- Stats Row -->
+            <div class="stats-row reveal-up">
+                <div class="stat-card"><span class="stat-icon">&#128188;</span>
+                    <div><span class="stat-num">3+</span><span class="stat-label">PROJECTS</span><span
+                            class="stat-sub">Real-world projects built end-to-end</span></div>
+                </div>
+                <div class="stat-card"><span class="stat-icon">&#127891;</span>
+                    <div><span class="stat-num">2+</span><span class="stat-label">YEARS LEARNING</span><span
+                            class="stat-sub">Consistent learning and daily improvement</span></div>
+                </div>
+                <div class="stat-card"><span class="stat-icon">&lt;/&gt;</span>
+                    <div><span class="stat-num">5+</span><span class="stat-label">TECHNOLOGIES</span><span
+                            class="stat-sub">Working with modern tools &amp; frameworks</span></div>
+                </div>
+                <div class="stat-card"><span class="stat-icon">&#127919;</span>
+                    <div><span class="stat-num">100%</span><span class="stat-label">DEDICATION</span><span
+                            class="stat-sub">Focused on growth, impact &amp; excellence</span></div>
+                </div>
+            </div>
+            <!-- Achievements -->
+            <div class="achievements reveal-up">
+                <p class="section-label"><span class="line-accent"></span> KEY ACHIEVEMENTS</p>
+                <h2 class="section-heading">Milestones that reflect<br><em>consistency</em> and growth.</h2>
+                <div class="achievement-grid">
+                    <div class="achievement-card">
+                        <span class="ach-num">01 <span class="ach-tag">/ ACHIEVEMENT</span></span>
+                        <div class="ach-icon">G</div>
+                        <h3>Google Ambassador</h3>
+                        <p>Proud to be a Google Ambassador, representing and positively impacting the developer
+                            community.</p>
+                    </div>
+                    <div class="achievement-card">
+                        <span class="ach-num">02 <span class="ach-tag">/ ACHIEVEMENT</span></span>
+                        <div class="ach-icon">&#128101;</div>
+                        <h3>Google Cohort 1 & 2</h3>
+                        <p>Selected for Google Cohort 1 & 2, gaining industry insights and hands-on learning from
+                            Google.</p>
+                    </div>
+                    <div class="achievement-card">
+                        <span class="ach-num">03 <span class="ach-tag">/ ACHIEVEMENT</span></span>
+                        <div class="ach-icon">&#127942;</div>
+                        <h3>Participated in 2+ Hackathons</h3>
+                        <p>Participated in 2+ hackathons, collaborating with teams to build innovative and impactful
+                            solutions.</p>
+                    </div>
+                    <div class="achievement-card">
+                        <span class="ach-num">04 <span class="ach-tag">/ ACHIEVEMENT</span></span>
+                        <div class="ach-icon">&#11088;</div>
+                        <h3>Active Learner & Problem Solver</h3>
+                        <p>Consistently learning new technologies and building real-world projects to solve meaningful
+                            problems.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== EXPERIENCE SECTION ========== -->
+    <section class="section experience" id="experience">
+        <div class="container">
+            <div class="exp-header">
+                <div class="reveal-left">
+                    <p class="section-label"><span class="line-accent"></span> EXPERIENCE JOURNEY</p>
+                    <h2 class="section-heading">Learning by doing,<br><em>growing</em> every day.</h2>
+                </div>
+                <p class="exp-subtitle reveal-right">A timeline of my learning experiences, internships, and roles where
+                    I've contributed, learned, and built real-world skills.</p>
+            </div>
+            <div class="timeline reveal-up">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-date">
+                        <span>Jun 2026 – Aug 2026</span>
+                        <span class="timeline-badge">INTERNSHIP</span>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <img src="assets/icons/1stop-logo.png" alt="1Stop" class="timeline-logo">
+                        <div class="timeline-info">
+                            <h3>COX Training Internship</h3>
+                            <p class="timeline-company">1Stop (Onestop) &bull; Remote</p>
+                            <span class="timeline-duration">&#128197; 3 Months</span>
+                            <ul>
+                                <li>Completed intensive training in full-stack web development and modern tools.</li>
+                                <li>Built projects, improved problem-solving skills, and gained hands-on industry
+                                    exposure.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-date">
+                        <span>Apr 2026 – Sep 2026</span>
+                        <span class="timeline-badge">INTERNSHIP</span>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <img src="assets/icons/google-logo.png" alt="Google" class="timeline-logo">
+                        <div class="timeline-info">
+                            <h3>Google Student Ambassador</h3>
+                            <p class="timeline-company">Google &bull; Remote</p>
+                            <span class="timeline-duration">&#128197; 6 Months</span>
+                            <ul>
+                                <li>Representing Google on campus and building a community of learners and innovators.
+                                </li>
+                                <li>Organizing events, sharing knowledge, and helping peers grow in technology.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-date">
+                        <span>Aug 2024 – Present</span>
+                        <span class="timeline-badge current">CURRENT</span>
+                    </div>
+                    <div class="timeline-dot active"></div>
+                    <div class="timeline-card">
+                        <img src="assets/icons/education-icon.png" alt="Education" class="timeline-logo">
+                        <div class="timeline-info">
+                            <h3>B.Tech in Artificial Intelligence Engineering</h3>
+                            <p class="timeline-company">Muthyammal Engineering College &bull; Rasipuram, Tamil Nadu,
+                                India</p>
+                            <span class="timeline-duration">&#128197; 2024 – Present</span>
+                            <ul>
+                                <li>Building strong foundations in AI, Machine Learning, and software development.</li>
+                                <li>Solving real-world problems, working on projects, and continuously upskilling.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="exp-quote reveal-up"><span class="line-accent"></span> <em>Every experience adds a layer. Every
+                    challenge builds a better me.</em> <span class="line-accent"></span></p>
+        </div>
+    </section>
+
+    <!-- ========== PROJECTS SECTION ========== -->
+    <section class="section projects" id="projects">
+        <div class="container">
+            <div class="exp-header">
+                <div class="reveal-left">
+                    <p class="section-label"><span class="line-accent"></span> FEATURED PROJECTS</p>
+                    <h2 class="section-heading">Ideas. Code.<br><em>Impact.</em></h2>
+                </div>
+                <p class="exp-subtitle reveal-right">A showcase of selected projects where I turned ideas into
+                    real-world solutions using AI, Machine Learning, and modern technologies.</p>
+            </div>
+            <!-- Project 1 -->
+            <div class="project-card reveal-up">
+                <div class="project-image">
+                    <img src="assets/images/petclassifier-screenshot.png" alt="SmartML" loading="lazy">
+                </div>
+                <div class="project-info">
+                    <span class="project-num">01</span>
+                    <h3>SmartML <span class="project-tag">Machine Learning Platform</span></h3>
+                    <p>An end-to-end machine learning platform that simplifies the ML workflow — from data preprocessing
+                        and model training to evaluation and prediction.</p>
+                    <div class="project-tech">
+                        <span>&#9001;/&#9002; Python</span>
+                        <span>&#9881; Scikit-learn</span>
+                        <span>&#127760; Streamlit</span>
+                        <span>&#128451; SQLite</span>
+                    </div>
+                    <a href="https://github.com/sughan-pv770/smartml-assistant.git" target="_blank" rel="noopener"
+                        class="project-btn">View Project <span>&#8599;</span></a>
+                    <a href="https://pypi.org/project/smartml-assistant/" target="_blank" rel="noopener"
+                        class="project-btn secondary">Live Demo <span>&#8599;</span></a>
+                </div>
+            </div>
+            <!-- Project 2 -->
+            <div class="project-card reveal-up">
+                <div class="project-image">
+                    <img src="assets/images/sentinelx-screenshot.png" alt="Sentinel X" loading="lazy">
+                </div>
+                <div class="project-info">
+                    <span class="project-num">02</span>
+                    <h3>Sentinel X <span class="project-tag">Cybersecurity</span></h3>
+                    <p>A real-time threat detection system that monitors, analyzes, and alerts potential security
+                        threats using machine learning and pattern recognition.</p>
+                    <div class="project-tech">
+                        <span>&#9001;/&#9002; Python</span>
+                        <span>&#9881; Machine Learning</span>
+                        <span>&#127760; Flask</span>
+                        <span>&#128451; MongoDB</span>
+                    </div>
+                    <a href="https://github.com/sughan-pv770/sentinel.git" target="_blank" rel="noopener"
+                        class="project-btn">View Project <span>&#8599;</span></a>
+                </div>
+            </div>
+            <!-- Project 3 -->
+            <div class="project-card reveal-up">
+                <div class="project-image">
+                    <img src="assets/images/smartml-screenshot.png" alt="Pet Classification" loading="lazy">
+                </div>
+                <div class="project-info">
+                    <span class="project-num">03</span>
+                    <h3>Pet Classification <span class="project-tag">Deep Learning</span></h3>
+                    <p>A CNN-based image classification model that identifies whether an image contains a Dog or a Cat
+                        with high accuracy.</p>
+                    <div class="project-tech">
+                        <span>&#9001;/&#9002; Python</span>
+                        <span>&#9881; TensorFlow / Keras</span>
+                        <span>&#127760; OpenCV</span>
+                        <span>&#128451; NumPy</span>
+                    </div>
+                    <a href="https://github.com/sughan-pv770/pet-classifier.git" target="_blank" rel="noopener"
+                        class="project-btn">View Project <span>&#8599;</span></a>
+                </div>
+            </div>
+            <p class="exp-quote reveal-up"><span class="line-accent"></span> <em>Each project</em> is a step towards
+                solving real-world problems with technology. <span class="line-accent"></span></p>
+        </div>
+    </section>
+
+    <!-- ========== SKILLS SECTION ========== -->
+    <section class="section skills-section" id="skills">
+        <div class="container">
+            <div class="exp-header">
+                <div class="reveal-left">
+                    <p class="section-label"><span class="line-accent"></span> SKILLS & EXPERTISE</p>
+                    <h2 class="section-heading">Building solutions with<br>the <em>right skills.</em></h2>
+                </div>
+                <p class="exp-subtitle reveal-right">A collection of my core technical skills, tools, and domains I work
+                    with to build smart, scalable and impactful solutions.</p>
+            </div>
+            <div class="skills-grid reveal-up">
+                <div class="skill-card">
+                    <div class="skill-icon">&lt;/&gt;</div>
+                    <h3>Programming Languages</h3>
+                    <div class="section-divider"></div>
+                    <div class="skill-tags"><span>Python</span><span>Java</span></div>
+                    <p>Strong foundation in problem solving, data structures and algorithms.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">&#128187;</div>
+                    <h3>Web Development</h3>
+                    <div class="section-divider"></div>
+                    <div class="skill-tags">
+                        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React.js</span>
+                    </div>
+                    <p>Building responsive and interactive web applications.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">&#128450;</div>
+                    <h3>Databases</h3>
+                    <div class="section-divider"></div>
+                    <div class="skill-tags"><span>MySQL</span><span>MongoDB</span></div>
+                    <p>Designing, querying and managing relational and NoSQL databases.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">&#129302;</div>
+                    <h3>AI & Machine Learning</h3>
+                    <div class="section-divider"></div>
+                    <div class="skill-tags">
+                        <span>Python</span><span>NumPy</span><span>Pandas</span><span>Scikit-learn</span>
+                    </div>
+                    <p>Building ML models and working on real-world datasets.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">&#128295;</div>
+                    <h3>Tools & Platforms</h3>
+                    <div class="section-divider"></div>
+                    <div class="skill-tags"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Google
+                            Colab</span></div>
+                    <p>Version control, code management and collaborative development.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">&#128200;</div>
+                    <h3>Other Skills</h3>
+                    <div class="section-divider"></div>
+                    <div class="skill-tags"><span>Data Analysis</span><span>Problem
+                            Solving</span><span>Communication</span><span>Team Collaboration</span></div>
+                    <p>Analytical thinking, communication and working effectively in teams.</p>
+                </div>
+            </div>
+            <p class="exp-quote reveal-up">&#11088; <em>Continuously learning. Consistently building. Always
+                    improving.</em></p>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT SECTION ========== -->
+    <section class="section contact" id="contact">
+        <div class="container contact-container">
+            <p class="section-label center"><span class="line-accent"></span> LET'S CONNECT</p>
+            <h2 class="section-heading center">Let's build <em>intelligent<br>solutions</em> together.</h2>
+            <p class="contact-subtitle">I'm an AI Engineering student passionate about turning ideas into smart,
+                scalable and impactful digital solutions. Let's connect and create something meaningful.</p>
+            <div class="contact-buttons reveal-up">
+                <a href="mailto:sughan.7002@gmail.com" class="contact-btn primary"><span>&#9993;</span> EMAIL ME</a>
+                <a href="https://www.linkedin.com/in/sughan-pv-535908336" target="_blank" rel="noopener"
+                    class="contact-btn"><span class="linkedin-icon">in</span> LINKEDIN</a>
+                <a href="https://www.instagram.com/sughan_710" target="_blank" rel="noopener"
+                    class="contact-btn"><span>&#128247;</span> INSTAGRAM</a>
+            </div>
+            <div class="contact-info-grid reveal-up">
+                <div class="contact-info-card">
+                    <span class="ci-icon">&#128222;</span>
+                    <span class="ci-label">PHONE</span>
+                    <span class="ci-value">+91 8754819418</span>
+                </div>
+                <div class="contact-info-card">
+                    <span class="ci-icon">&#9993;</span>
+                    <span class="ci-label">EMAIL</span>
+                    <span class="ci-value">sughan.7002@gmail.com</span>
+                    <span class="ci-sub-label">STATUS</span>
+                    <span class="ci-sub-value">Open to Opportunities</span>
+                </div>
+                <div class="contact-info-card">
+                    <span class="ci-icon">&#128205;</span>
+                    <span class="ci-label">LOCATION</span>
+                    <span class="ci-value">Salem, Tamil Nadu, India</span>
+                </div>
+            </div>
+            <div class="social-row reveal-up">
+                <a href="https://github.com/sughan-pv770" target="_blank" rel="noopener" class="social-link"
+                    aria-label="GitHub">GitHub</a>
+                <a href="https://leetcode.com/u/Sughan_0077/" target="_blank" rel="noopener" class="social-link"
+                    aria-label="LeetCode">LeetCode</a>
+                <a href="https://www.linkedin.com/in/sughan-pv-535908336" target="_blank" rel="noopener"
+                    class="social-link" aria-label="LinkedIn">LinkedIn</a>
+                <a href="https://www.instagram.com/sughan_710" target="_blank" rel="noopener" class="social-link"
+                    aria-label="Instagram">Instagram</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span class="footer-name">Sughan PV</span>
+            <div class="footer-links">
+                <a href="mailto:sughan.7002@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/sughan-pv-535908336" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://www.instagram.com/sughan_710" target="_blank" rel="noopener">Instagram</a>
+            </div>
+            <span class="footer-copy">&copy; 2026 Sughan PV. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <!-- Video Modal Removed -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
