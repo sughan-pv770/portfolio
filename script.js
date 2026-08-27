@@ -185,24 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ========== INLINE VIDEO PLAYBACK ==========
-    const videoPlayBtn = document.getElementById('videoPlayBtn');
-    const inlineVideo = document.getElementById('inlineVideo');
-    const aboutImgWrapper = document.querySelector('.about-img-wrapper');
-
-    if (videoPlayBtn && inlineVideo) {
-        videoPlayBtn.addEventListener('click', () => {
-            aboutImgWrapper.classList.add('playing');
-            inlineVideo.classList.add('playing');
-            inlineVideo.play();
-        });
-
-        // Return to normal when video ends
-        inlineVideo.addEventListener('ended', () => {
-            aboutImgWrapper.classList.remove('playing');
-            inlineVideo.classList.remove('playing');
-        });
-    }
+    // Portrait canvas animation is self-booted by portrait-anim.js
 
     // ========== SMOOTH SCROLL ==========
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {

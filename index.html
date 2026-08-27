@@ -129,22 +129,13 @@
         <div class="container">
             <div class="about-grid">
                 <div class="about-media reveal-left">
-                    <div class="about-img-wrapper">
+                    <div class="about-img-wrapper portrait-anim-wrapper">
                         <div class="about-img-labels">
                             <span class="label-left">MY JOURNEY</span>
                             <span class="label-right"><span class="dot-sm"></span> AI ENGINEERING &bull; INDIA</span>
                         </div>
-                        <video id="inlineVideo" src="assets/video/intro.mp4" class="about-video" controls
-                            playsinline></video>
-                        <img src="assets/images/headshot.jpeg" alt="Sughan PV" class="about-img" loading="lazy">
-                        <div class="video-play-btn" id="videoPlayBtn">
-                            <div class="play-circle">
-                                <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                                    <polygon points="5,3 19,12 5,21"></polygon>
-                                </svg>
-                            </div>
-                            <span>TAP TO PLAY &bull; SOUND ON</span>
-                        </div>
+                        <canvas id="portraitCanvas" class="portrait-canvas"
+                            aria-label="Animated portrait of Sughan PV"></canvas>
                     </div>
                 </div>
                 <div class="about-text reveal-right">
@@ -507,6 +498,8 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+    <script src="portrait-anim.js"></script>
+    <script src="animations.js"></script>
     <script src="script.js"></script>
 </body>
 
