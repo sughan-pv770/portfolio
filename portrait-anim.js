@@ -1,20 +1,19 @@
 /*
- * SUGHAN PV — Portrait Motion Reel (Premium Redesign)
- * High-end cinematic portrait transition.
- * No slices, no shutters. Just elegant focus, light, and typography.
+ * SUGHAN PV — Unique Premium Particle Morph Reel
+ * High-end cinematic particle assembly animation.
+ * The portrait slowly fades, and thousands of elegant gold particles 
+ * organically swarm and assemble into the typography. 
+ *
+ * Designed for maximum visual impact and smooth performance.
  */
 
 (function () {
     'use strict';
 
-    var TOTAL_TIME = 15;
     var GOLD = '#c9943e';
     var DARK = '#0a0a0a';
 
-    // Easing functions
-    function easeInOutQuad(t) { return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; }
-    function easeOutCubic(t) { return (--t) * t * t + 1; }
-    function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
+    function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
     function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
     function norm(t, start, end) { return clamp((t - start) / (end - start), 0, 1); }
     function lerp(a, b, t) { return a + (b - a) * t; }
@@ -26,184 +25,280 @@
         var start = null;
         var raf = null;
 
+        var TOTAL_TIME = 15;
+
+        // Particles
+        var particles = [];
+        var textPoints = [];
+        var particlesInitialized = false;
+        var pCount = 0;
+
+        // Physics constants
+        var MAX_PARTICLES = 3500; // Performance sweet spot
+
+        // High DPI support
+        var dpr = window.devicePixelRatio || 1;
+        var cssW, cssH, w, h;
+
         function resize() {
             var p = canvas.parentElement;
             if (!p) return;
-            var w = p.offsetWidth || window.innerWidth;
-            var h = p.offsetHeight || window.innerHeight;
-            // High DPI support for crisper text and images
-            var dpr = window.devicePixelRatio || 1;
-            canvas.width = w * dpr;
-            canvas.height = h * dpr;
-            canvas.style.width = w + 'px';
-            canvas.style.height = h + 'px';
-            ctx.scale(dpr, dpr);
+            cssW = p.offsetWidth || window.innerWidth;
+            cssH = p.offsetHeight || window.innerHeight;
+            w = cssW * dpr;
+            h = cssH * dpr;
+            canvas.width = w;
+            canvas.height = h;
+            canvas.style.width = cssW + 'px';
+            canvas.style.height = cssH + 'px';
+
+            // Re-init particles on resize to fit new dimensions
+            if (loaded) {
+                initParticles();
+            }
         }
 
-        function drawCover(w, h, scale, yOffset) {
-            if (!loaded) return;
+        // Extract text shape to target points
+        function initParticles() {
+            var offCanvas = document.createElement('canvas');
+            var offCtx = offCanvas.getContext('2d');
+            offCanvas.width = w;
+            offCanvas.height = h;
+
+            // Setup text for sampling
+            var fontSize = Math.min(h * 0.15, w * 0.18);
+            var text = 'SUGHAN';
+            offCtx.font = '800 ' + fontSize + 'px "Inter", "Helvetica Neue", sans-serif';
+            offCtx.textAlign = 'center';
+            offCtx.textBaseline = 'middle';
+            offCtx.fillStyle = '#ffffff';
+            offCtx.letterSpacing = (fontSize * 0.4) + 'px';
+            offCtx.fillText(text, w / 2, h / 2);
+
+            // Grab pixels
+            var imgData = offCtx.getImageData(0, 0, w, h).data;
+            textPoints = [];
+
+            // Sample rate directly controls particle count. We sample until we hit MAX_PARTICLES.
+            var step = 3;
+            for (var y = 0; y < h; y += step) {
+                for (var x = 0; x < w; x += step) {
+                    var idx = (y * w + x) * 4;
+                    if (imgData[idx + 3] > 128) { // If pixel is highly opaque
+                        textPoints.push({ x: x, y: y });
+                    }
+                }
+            }
+
+            // Shuffle points to make assembly look organic
+            for (var i = textPoints.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var temp = textPoints[i];
+                textPoints[i] = textPoints[j];
+                textPoints[j] = temp;
+            }
+
+            // Limit points
+            if (textPoints.length > MAX_PARTICLES) {
+                textPoints = textPoints.slice(0, MAX_PARTICLES);
+            }
+            pCount = textPoints.length;
+
+            // Initialize particle objects
+            particles = [];
+            for (var k = 0; k < pCount; k++) {
+                var tp = textPoints[k];
+                particles.push({
+                    x: (Math.random() * w),
+                    y: (Math.random() * h),
+                    vx: 0,
+                    vy: 0,
+                    tx: tp.x,
+                    ty: tp.y,
+                    size: Math.random() * 2.5 * dpr + 0.5 * dpr,
+                    // Unique offset for organic motion
+                    offset: Math.random() * 1000
+                });
+            }
+            particlesInitialized = true;
+        }
+
+        function drawCover(cW, cH, scale, alpha) {
+            ctx.save();
+            ctx.globalAlpha = alpha;
             var iAR = img.naturalWidth / img.naturalHeight;
-            var cAR = w / h;
+            var cAR = cW / cH;
             var dw, dh;
             if (iAR > cAR) {
-                dh = h * scale;
+                dh = cH * scale;
                 dw = dh * iAR;
             } else {
-                dw = w * scale;
+                dw = cW * scale;
                 dh = dw / iAR;
             }
-            var dx = (w - dw) / 2;
-            var dy = (h - dh) / 2 + yOffset;
+            var dx = (cW - dw) / 2;
+            var dy = (cH - dh) / 2;
             ctx.drawImage(img, dx, dy, dw, dh);
+            ctx.restore();
         }
 
         function frame(now) {
             raf = requestAnimationFrame(frame);
-            if (!loaded) return;
+            if (!loaded || !particlesInitialized) return;
             if (!start) start = now;
 
-            var cssW = canvas.width / (window.devicePixelRatio || 1);
-            var cssH = canvas.height / (window.devicePixelRatio || 1);
             var t = ((now - start) / 1000) % TOTAL_TIME;
 
-            // ─── TIMETABLE ─────────────────────────────────────
-            // 0.0 - 1.0  : Fade in from black
-            // 0.0 - 5.0  : Clear pushing-in portrait
-            // 5.0 - 7.5  : Cinematic defocus (blur + fade to dark)
-            // 6.5 - 13.5 : Typography elegantly fades in and spreads
-            // 13.5 - 15.0: Fade out to black to reset
-
-            // Render Math
-            var fadeIn = norm(t, 0, 1.0);
-            var fadeOut = 1.0 - norm(t, 13.5, 15.0);
-            var globalFade = fadeIn * fadeOut;
-
-            var defocusP = easeInOutSine(norm(t, 5.0, 7.5));
-            var typoP = norm(t, 6.5, 9.0);
-            var typoSpreadP = easeOutCubic(norm(t, 6.5, 14.0));
-
-            var goldFlare = Math.sin(norm(t, 4.5, 8.5) * Math.PI); // Peaks around 6.5s
-
-            ctx.clearRect(0, 0, cssW, cssH);
-
-            // Base background
             ctx.fillStyle = DARK;
-            ctx.fillRect(0, 0, cssW, cssH);
+            ctx.fillRect(0, 0, w, h);
 
-            ctx.globalAlpha = globalFade;
+            // ─── TIMELINE DESIGN ───
+            // 0 - 3.5s : Portrait visible
+            // 3.5 - 5s : Portrait fades to dark
+            // 4 - 8s   : Particles swarm chaoticly
+            // 8 - 12s  : Particles lock into text
+            // 12.5 - 14.5s: Particles explode outwards
+            // 14.5 - 15s : Reset loop
 
-            // ─── 1. DRAW PORTRAIT ────────────────────────────────
-            ctx.save();
-            // Continuous very slow push-in scale (from 1.02 to 1.1)
-            var pScale = lerp(1.02, 1.1, t / TOTAL_TIME);
-            var pYOffset = lerp(0, cssH * 0.02, t / TOTAL_TIME);
-
-            // Apply cinematic blur as it defocuses
-            if (defocusP > 0) {
-                ctx.filter = 'blur(' + (defocusP * 24) + 'px)';
-            }
-            // Portrait fades out slightly into darkness
-            ctx.globalAlpha = globalFade * (1.0 - (defocusP * 0.85));
-            drawCover(cssW, cssH, pScale, pYOffset);
-            ctx.restore();
-
-            // ─── 2. GOLD CINEMATIC FLARE ─────────────────────────
-            if (goldFlare > 0.01) {
-                ctx.save();
-                ctx.globalAlpha = globalFade * goldFlare * 0.25;
-                ctx.globalCompositeOperation = 'screen';
-                var grad = ctx.createRadialGradient(
-                    cssW * 0.5, cssH * 0.3, 0,
-                    cssW * 0.5, cssH * 0.3, cssH * 0.8
-                );
-                grad.addColorStop(0, GOLD);
-                grad.addColorStop(1, 'transparent');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, cssW, cssH);
-                ctx.restore();
+            var imageAlpha = 1.0;
+            if (t > 3.5 && t < 14.0) { // Fade out image
+                imageAlpha = 1.0 - norm(t, 3.5, 4.5);
+            } else if (t >= 14.0) { // Fade in fast at end
+                imageAlpha = norm(t, 14.0, 15.0);
             }
 
-            // ─── 3. KINETIC TYPOGRAPHY ───────────────────────────
-            var typoAlpha = easeInOutQuad(typoP);
-            if (typoAlpha > 0.01) {
-                ctx.save();
-                ctx.globalAlpha = globalFade * typoAlpha;
+            // Draw portrait
+            if (imageAlpha > 0.01) {
+                var pScale = lerp(1.02, 1.15, t / TOTAL_TIME);
+                drawCover(w, h, pScale, imageAlpha);
 
-                var letters = ['S', 'U', 'G', 'H', 'A', 'N'];
-                // Target font size: responsive but commanding
-                var fontSize = Math.min(cssH * 0.12, cssW * 0.15);
+                // Add soft dark vignette over portrait
+                var vig = ctx.createRadialGradient(w / 2, h / 2, h * 0.2, w / 2, h / 2, h * 0.9);
+                vig.addColorStop(0, 'rgba(10,10,10,0)');
+                vig.addColorStop(1, 'rgba(10,10,10,0.85)');
+                ctx.fillStyle = vig;
+                ctx.globalAlpha = imageAlpha;
+                ctx.fillRect(0, 0, w, h);
+                ctx.globalAlpha = 1.0;
+            }
 
-                ctx.font = '300 ' + fontSize + 'px "Inter", "Helvetica Neue", sans-serif';
-                ctx.textBaseline = 'middle';
-                ctx.textAlign = 'center';
+            // ─── PARTICLES LOGIC ───
+            // Determine active phase
+            var phase = 0; // Hidden 
+            var assembleForce = 0;
+            var scatterForce = 0;
+            var particleAlpha = 0;
 
-                // Exquisitely wide tracking that gently expands
-                var startSpacing = fontSize * 1.0;
-                var endSpacing = fontSize * 1.5;
-                var currentSpacing = lerp(startSpacing, endSpacing, typoSpreadP);
+            if (t > 2.5 && t < 5.0) {
+                // Intro swarm fading in
+                phase = 1;
+                particleAlpha = norm(t, 2.5, 4.0);
+                scatterForce = 1.0;
+            } else if (t >= 5.0 && t <= 12.0) {
+                // Assemble to text
+                phase = 2;
+                particleAlpha = 1.0;
+                assembleForce = easeInOutCubic(norm(t, 5.0, 7.5)); // smoothly transitions from scatter to assemble
+                scatterForce = 1.0 - assembleForce;
+            } else if (t > 12.0 && t < 15.0) {
+                // Explode & fade out
+                phase = 3;
+                scatterForce = easeInOutCubic(norm(t, 12.0, 12.8)) * 3.0; // Explosion burst
+                particleAlpha = 1.0 - norm(t, 12.0, 14.0);
+            }
 
-                var totalWidth = (letters.length - 1) * currentSpacing;
-                var startX = (cssW - totalWidth) / 2;
-                var yPos = cssH * 0.45;
+            if (particleAlpha > 0.01) {
+                ctx.fillStyle = GOLD;
+                ctx.globalAlpha = particleAlpha;
+                ctx.beginPath();
 
-                // Subtle lift effect as words appear
-                var liftOffset = lerp(20, 0, easeOutCubic(typoP));
+                for (var i = 0; i < pCount; i++) {
+                    var p = particles[i];
 
-                for (var i = 0; i < letters.length; i++) {
-                    var lx = startX + (i * currentSpacing);
-                    var ly = yPos + liftOffset;
+                    if (phase === 1 && t < 2.6) {
+                        // Reset positions nicely for new loop
+                        p.x = w / 2 + (Math.random() - 0.5) * w;
+                        p.y = h / 2 + (Math.random() - 0.5) * h;
+                        p.vx = 0; p.vy = 0;
+                    }
 
-                    // Draw Letter
-                    ctx.shadowColor = 'rgba(0,0,0,0.8)';
-                    ctx.shadowBlur = 12;
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fillText(letters[i], lx, ly);
+                    var targetX, targetY;
 
-                    // Super subtle gold rim light on letters
-                    ctx.shadowColor = GOLD;
-                    ctx.shadowBlur = 4;
-                    ctx.fillStyle = 'rgba(201,148,62,0.3)';
-                    ctx.fillText(letters[i], lx, ly);
+                    if (assembleForce < 0.99) {
+                        // Swirl/Flow field motion using simple trig
+                        var angle = (p.y * 0.002) + (now * 0.001) + (p.offset * 0.01);
+                        var forceX = Math.cos(angle) * w * 0.002;
+                        var forceY = Math.sin(angle) * h * 0.002;
+
+                        targetX = p.x + forceX;
+                        targetY = p.y + forceY - (h * 0.001); // Slowly drift upwards
+                    } else {
+                        targetX = p.x;
+                        targetY = p.y;
+                    }
+
+                    // Blend between swarming and target text position
+                    var goalX = lerp(targetX, p.tx, assembleForce);
+                    var goalY = lerp(targetY, p.ty, assembleForce);
+
+                    // Explosion force overrides
+                    if (scatterForce > 0.1 && phase === 3) {
+                        var dx = p.x - w / 2;
+                        var dy = p.y - h / 2;
+                        var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+                        goalX = p.x + (dx / dist) * w * scatterForce * 0.2;
+                        goalY = p.y + (dy / dist) * h * scatterForce * 0.2;
+                    }
+
+                    // Spring physics
+                    var ax = (goalX - p.x) * 0.08;
+                    var ay = (goalY - p.y) * 0.08;
+
+                    // Friction
+                    p.vx = (p.vx + ax) * 0.85;
+                    p.vy = (p.vy + ay) * 0.85;
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    // Add subtle wave to perfectly settled text so it feels alive
+                    if (assembleForce > 0.9) {
+                        p.x += Math.sin(now * 0.002 + p.offset) * 0.5 * dpr;
+                        p.y += Math.cos(now * 0.002 + p.offset) * 0.5 * dpr;
+                    }
+
+                    // Draw particle (using fast rect)
+                    ctx.rect(p.x, p.y, p.size, p.size);
                 }
 
-                // Draw Subtitle "AI ENGINEERING"
-                var subAlpha = norm(t, 8.0, 10.0);
-                if (subAlpha > 0.01) {
-                    ctx.globalAlpha = globalFade * easeInOutQuad(subAlpha) * 0.7;
-                    var subSize = fontSize * 0.22;
-                    ctx.font = '500 ' + subSize + 'px "Inter", sans-serif';
-                    // We can use a simpler approach for the subtitle since it scales as a whole
-                    var subSpacing = lerp(subSize * 3, subSize * 5, typoSpreadP); // expansive
-                    ctx.letterSpacing = subSpacing + 'px'; // works in modern browsers
-                    ctx.shadowBlur = 0;
-                    ctx.fillStyle = GOLD;
-                    ctx.fillText('AI ENGINEERING', cssW / 2, yPos + fontSize * 0.8 + liftOffset);
-                }
-                ctx.restore();
-            }
+                // Blast all rects at once
+                ctx.fill();
 
-            // ─── 4. STATIC VIGNETTE ──────────────────────────────
-            ctx.save();
-            ctx.globalAlpha = globalFade;
-            var vig = ctx.createRadialGradient(
-                cssW * 0.5, cssH * 0.5, cssH * 0.3,
-                cssW * 0.5, cssH * 0.5, cssH * 0.95
-            );
-            vig.addColorStop(0, 'transparent');
-            vig.addColorStop(1, 'rgba(0,0,0,0.8)');
-            ctx.fillStyle = vig;
-            ctx.fillRect(0, 0, cssW, cssH);
-            ctx.restore();
+                // Add subtext purely synthetically when text is assembled
+                if (assembleForce > 0.5 && phase === 2) {
+                    var subA = norm(t, 8.0, 9.0) * (1.0 - norm(t, 11.5, 12.0));
+                    if (subA > 0.01) {
+                        ctx.globalAlpha = subA * particleAlpha * 0.7;
+                        ctx.fillStyle = GOLD;
+                        var subSize = Math.min(h * 0.035, w * 0.04);
+                        ctx.font = '300 ' + subSize + 'px "Inter", sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.letterSpacing = (subSize * 0.5) + 'px';
+                        ctx.shadowColor = GOLD;
+                        ctx.shadowBlur = 4;
+                        ctx.fillText('AI ENGINEERING', w / 2, h / 2 + (h * 0.15));
+                        ctx.shadowBlur = 0;
+                    }
+                }
+
+                ctx.globalAlpha = 1.0;
+            }
         }
 
         img.onload = function () {
             loaded = true;
             resize();
             raf = requestAnimationFrame(frame);
-        };
-
-        img.onerror = function () {
-            console.warn('[PortraitAnim] Premium version failed to load image:', imgSrc);
         };
 
         img.src = imgSrc;
@@ -213,7 +308,6 @@
     // Expose init
     window.initPortraitAnim = initPortraitAnim;
 
-    // Auto-Boot
     function boot() {
         var canvas = document.getElementById('portraitCanvas');
         if (canvas) {
