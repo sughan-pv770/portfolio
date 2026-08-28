@@ -66,13 +66,15 @@
             offCanvas.height = h;
 
             // Setup text for sampling
-            var fontSize = Math.min(h * 0.15, w * 0.18);
+            // "SUGHAN" needs to fit unconditionally, scaling down the fontSize to ~11% of width
+            var fontSize = Math.min(h * 0.12, w * 0.11);
             var text = 'SUGHAN';
             offCtx.font = '800 ' + fontSize + 'px "Inter", "Helvetica Neue", sans-serif';
             offCtx.textAlign = 'center';
             offCtx.textBaseline = 'middle';
             offCtx.fillStyle = '#ffffff';
-            offCtx.letterSpacing = (fontSize * 0.4) + 'px';
+            // Adjusted letter spacing so the width stays safe
+            offCtx.letterSpacing = (fontSize * 0.25) + 'px';
             offCtx.fillText(text, w / 2, h / 2);
 
             // Grab pixels
@@ -280,13 +282,13 @@
                     if (subA > 0.01) {
                         ctx.globalAlpha = subA * particleAlpha * 0.7;
                         ctx.fillStyle = GOLD;
-                        var subSize = Math.min(h * 0.035, w * 0.04);
+                        var subSize = Math.min(h * 0.035, w * 0.035);
                         ctx.font = '300 ' + subSize + 'px "Inter", sans-serif';
                         ctx.textAlign = 'center';
                         ctx.letterSpacing = (subSize * 0.5) + 'px';
                         ctx.shadowColor = GOLD;
                         ctx.shadowBlur = 4;
-                        ctx.fillText('AI ENGINEERING', w / 2, h / 2 + (h * 0.15));
+                        ctx.fillText('AI ENGINEERING', w / 2, h / 2 + (h * 0.12));
                         ctx.shadowBlur = 0;
                     }
                 }
